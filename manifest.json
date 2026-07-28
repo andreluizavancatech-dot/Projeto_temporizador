@@ -1,0 +1,16 @@
+{
+  "name": "ChronoPulse Atmosphere Pro",
+  "short_name": "ChronoPulse",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#38bdf8",
+  "description": "Cronômetro e Temporizador com Ambientes Sonoros e Paisagens Vetoriais Dinâmicas.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2338bdf8'/><text x='50' y='65' font-size='45' text-anchor='middle' fill='white'>⏱</text></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

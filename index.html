@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoPulse Atmosphere Pro</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body data-theme="sunny">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="weather-layer" class="weather-layer">
+        <div class="sun"></div>
+        <div class="moon"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        
+        <div id="rain-container" class="rain-container"></div>
+        <div id="stars-container" class="stars-container"></div>
+
+        <div class="landscape-container">
+            <svg class="landscape-layer mountains-back" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,224L120,192C240,160,480,96,720,128C960,160,1200,288,1320,320L1440,320L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+            </svg>
+
+            <svg class="landscape-layer hills-front" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,192L80,202.7C160,213,320,235,480,213.3C640,192,800,128,960,128C1120,128,1280,192,1360,224L1440,256L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="background-glow"></div>
+    
+    <main class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <h1 class="logo">ChronoPulse</h1>
+                <span id="weather-quote" class="weather-quote">Foco no dia ensolarado ☀️</span>
+            </div>
+            
+            <div class="theme-selector">
+                <button class="theme-btn active" data-theme="sunny" title="Dia Ensolarado (Passarinhos)">☀️</button>
+                <button class="theme-btn" data-theme="storm" title="Tempestade Focada (Chuva)">⛈️</button>
+                <button class="theme-btn" data-theme="night" title="Noite Estrelada (Grilos)">🌙</button>
+            </div>
+        </header>
+
+        <nav class="mode-selector" role="tablist">
+            <button id="tab-stopwatch" class="tab-btn active" data-mode="stopwatch" role="tab">Cronômetro</button>
+            <button id="tab-timer" class="tab-btn" data-mode="timer" role="tab">Temporizador</button>
+            <button id="tab-pomodoro" class="tab-btn" data-mode="pomodoro" role="tab">🍅 Pomodoro</button>
+        </nav>
+
+        <div class="timer-display-wrapper" id="display-wrapper">
+            <svg class="progress-ring" width="280" height="280">
+                <circle class="progress-ring__circle-bg" stroke="rgba(255, 255, 255, 0.08)" stroke-width="8" fill="transparent" r="130" cx="140" cy="140"/>
+                <circle class="progress-ring__circle" id="progress-bar" stroke="url(#gradient)" stroke-width="8" stroke-dasharray="816.81" stroke-dashoffset="0" stroke-linecap="round" fill="transparent" r="130" cx="140" cy="140"/>
+                
+                <g class="clock-face">
+                    <line x1="140" y1="20" x2="140" y2="30" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <line x1="260" y1="140" x2="250" y2="140" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <line x1="140" y1="260" x2="140" y2="250" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <line x1="20" y1="140" x2="30" y2="140" stroke="var(--text-secondary)" stroke-width="2"/>
+                </g>
+
+                <g class="clock-hands">
+                    <line id="hand-hour" class="hand hand-hour" x1="140" y1="140" x2="140" y2="85" />
+                    <line id="hand-minute" class="hand hand-minute" x1="140" y1="140" x2="140" y2="60" />
+                    <line id="hand-second" class="hand hand-second" x1="140" y1="140" x2="140" y2="45" />
+                    <circle cx="140" cy="140" r="4" fill="var(--gradient-start)"/>
+                </g>
+
+                <defs>
+                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--gradient-start)" />
+                        <stop offset="100%" stop-color="var(--gradient-end)" />
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <div class="time-readout" aria-live="polite">
+                <span id="display-time">00:00:00<small>.00</small></span>
+            </div>
+        </div>
+
+        <div id="timer-inputs" class="timer-inputs hidden">
+            <div class="input-group">
+                <input type="number" id="input-hours" min="0" max="99" value="00" placeholder="HH">
+                <span>:</span>
+                <input type="number" id="input-minutes" min="0" max="59" value="05" placeholder="MM">
+                <span>:</span>
+                <input type="number" id="input-seconds" min="0" max="59" value="00" placeholder="SS">
+            </div>
+        </div>
+
+        <div class="soundscape-control">
+            <span>🔊 Som da Natureza</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.3">
+        </div>
+
+        <div class="controls">
+            <button id="btn-reset" class="btn btn-secondary" title="Reiniciar (Tecla R)" aria-label="Reiniciar">
+                <span class="icon">↺</span>
+            </button>
+            <button id="btn-start" class="btn btn-primary" title="Iniciar / Pausar (Espaço)" aria-label="Iniciar ou Pausar">
+                <span class="icon" id="start-icon">▶</span>
+            </button>
+            <button id="btn-lap" class="btn btn-secondary" title="Marcar Volta (Tecla L)" aria-label="Marcar Volta">
+                <span class="icon">⚐</span>
+            </button>
+        </div>
+
+        <section class="laps-container">
+            <div class="laps-header">
+                <span>Histórico de Voltas</span>
+                <button id="btn-export" class="btn-export hidden" title="Exportar CSV">Exportar CSV</button>
+            </div>
+            <ul id="laps-list" class="laps-list"></ul>
+        </section>
+
+        <footer class="shortcuts-guide">
+            <small>Atalhos: <code>Espaço</code> Iniciar | <code>L</code> Volta | <code>R</code> Reset</small>
+        </footer>
+    </main>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
